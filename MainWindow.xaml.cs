@@ -88,7 +88,7 @@ public partial class MainWindow : Window
                f.Folder.Contains(t, StringComparison.OrdinalIgnoreCase);
     }
 
-    private void FilterBox_TextChanged(object sender, TextChangedEventArgs e) { _view?.Refresh(); UpdateCount(); }
+    private void FilterBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e) { _view?.Refresh(); UpdateCount(); }
     private void Filter_Changed(object sender, RoutedEventArgs e) { _view?.Refresh(); UpdateCount(); }
 
     private void SelectVisible_Click(object sender, RoutedEventArgs e)
@@ -105,6 +105,7 @@ public partial class MainWindow : Window
 
     private void UpdateCount()
     {
+        if (_view == null || CountText == null) return;
         int visible = _view.Cast<object>().Count();
         int sel = _items.Count(i => i.Selected);
         CountText.Text = $"{_items.Count:N0} encontrados • {visible:N0} visíveis • {sel:N0} marcados";
